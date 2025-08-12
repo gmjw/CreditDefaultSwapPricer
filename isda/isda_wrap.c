@@ -4094,6 +4094,195 @@ fail:
 }
 
 
+SWIGINTERN PyObject *_wrap_compute_isda_all_in_one(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  std::string arg1 ;
+  std::string arg2 ;
+  std::string arg3 ;
+  std::string arg4 ;
+  double arg5 ;
+  double arg6 ;
+  double arg7 ;
+  int arg8 ;
+  std::vector< double > arg9 ;
+  std::vector< std::string > arg10 ;
+  double arg11 ;
+  int arg12 ;
+  std::string arg13 ;
+  std::string arg14 ;
+  std::string arg15 ;
+  std::string arg16 ;
+  std::string arg17 ;
+  int arg18 ;
+  double val5 ;
+  int ecode5 = 0 ;
+  double val6 ;
+  int ecode6 = 0 ;
+  double val7 ;
+  int ecode7 = 0 ;
+  int val8 ;
+  int ecode8 = 0 ;
+  void *argp9 ;
+  int res9 = 0 ;
+  void *argp10 ;
+  int res10 = 0 ;
+  double val11 ;
+  int ecode11 = 0 ;
+  int val12 ;
+  int ecode12 = 0 ;
+  int val18 ;
+  int ecode18 = 0 ;
+  PyObject *swig_obj[18] ;
+  std::vector< double > result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "compute_isda_all_in_one", 18, 18, swig_obj)) SWIG_fail;
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[0], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "1"" of type '" "std::string""'"); 
+    }
+    arg1 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[1], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "2"" of type '" "std::string""'"); 
+    }
+    arg2 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[2], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "3"" of type '" "std::string""'"); 
+    }
+    arg3 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[3], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "4"" of type '" "std::string""'"); 
+    }
+    arg4 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  ecode5 = SWIG_AsVal_double(swig_obj[4], &val5);
+  if (!SWIG_IsOK(ecode5)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode5), "in method '" "compute_isda_all_in_one" "', argument " "5"" of type '" "double""'");
+  } 
+  arg5 = (double)(val5);
+  ecode6 = SWIG_AsVal_double(swig_obj[5], &val6);
+  if (!SWIG_IsOK(ecode6)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode6), "in method '" "compute_isda_all_in_one" "', argument " "6"" of type '" "double""'");
+  } 
+  arg6 = (double)(val6);
+  ecode7 = SWIG_AsVal_double(swig_obj[6], &val7);
+  if (!SWIG_IsOK(ecode7)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode7), "in method '" "compute_isda_all_in_one" "', argument " "7"" of type '" "double""'");
+  } 
+  arg7 = (double)(val7);
+  ecode8 = SWIG_AsVal_int(swig_obj[7], &val8);
+  if (!SWIG_IsOK(ecode8)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode8), "in method '" "compute_isda_all_in_one" "', argument " "8"" of type '" "int""'");
+  } 
+  arg8 = (int)(val8);
+  {
+    res9 = SWIG_ConvertPtr(swig_obj[8], &argp9, SWIGTYPE_p_std__vectorT_double_t,  0 );
+    if (!SWIG_IsOK(res9)) {
+      SWIG_exception_fail(SWIG_ArgError(res9), "in method '" "compute_isda_all_in_one" "', argument " "9"" of type '" "std::vector< double >""'"); 
+    }  
+    if (!argp9) {
+      SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "compute_isda_all_in_one" "', argument " "9"" of type '" "std::vector< double >""'");
+    } else {
+      arg9 = *((std::vector< double > *)(argp9));
+    }
+  }
+  {
+    res10 = SWIG_ConvertPtr(swig_obj[9], &argp10, SWIGTYPE_p_std__vectorT_std__string_t,  0 );
+    if (!SWIG_IsOK(res10)) {
+      SWIG_exception_fail(SWIG_ArgError(res10), "in method '" "compute_isda_all_in_one" "', argument " "10"" of type '" "std::vector< std::string >""'"); 
+    }  
+    if (!argp10) {
+      SWIG_exception_fail(SWIG_ValueError, "invalid null reference " "in method '" "compute_isda_all_in_one" "', argument " "10"" of type '" "std::vector< std::string >""'");
+    } else {
+      arg10 = *((std::vector< std::string > *)(argp10));
+    }
+  }
+  ecode11 = SWIG_AsVal_double(swig_obj[10], &val11);
+  if (!SWIG_IsOK(ecode11)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode11), "in method '" "compute_isda_all_in_one" "', argument " "11"" of type '" "double""'");
+  } 
+  arg11 = (double)(val11);
+  ecode12 = SWIG_AsVal_int(swig_obj[11], &val12);
+  if (!SWIG_IsOK(ecode12)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode12), "in method '" "compute_isda_all_in_one" "', argument " "12"" of type '" "int""'");
+  } 
+  arg12 = (int)(val12);
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[12], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "13"" of type '" "std::string""'"); 
+    }
+    arg13 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[13], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "14"" of type '" "std::string""'"); 
+    }
+    arg14 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[14], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "15"" of type '" "std::string""'"); 
+    }
+    arg15 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[15], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "16"" of type '" "std::string""'"); 
+    }
+    arg16 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  {
+    std::string *ptr = (std::string *)0;
+    int res = SWIG_AsPtr_std_string(swig_obj[16], &ptr);
+    if (!SWIG_IsOK(res) || !ptr) {
+      SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), "in method '" "compute_isda_all_in_one" "', argument " "17"" of type '" "std::string""'"); 
+    }
+    arg17 = *ptr;
+    if (SWIG_IsNewObj(res)) free((char*)ptr);
+  }
+  ecode18 = SWIG_AsVal_int(swig_obj[17], &val18);
+  if (!SWIG_IsOK(ecode18)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode18), "in method '" "compute_isda_all_in_one" "', argument " "18"" of type '" "int""'");
+  } 
+  arg18 = (int)(val18);
+  result = compute_isda_all_in_one(arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11,arg12,arg13,arg14,arg15,arg16,arg17,arg18);
+  resultobj = SWIG_NewPointerObj((std::vector< double > *)memcpy((std::vector< double > *)calloc(1,sizeof(std::vector< double >)),&result,sizeof(std::vector< double >)), SWIGTYPE_p_std__vectorT_double_t, SWIG_POINTER_OWN |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
 SWIGINTERN PyObject *_wrap_average(PyObject *self, PyObject *args) {
   PyObject *resultobj = 0;
   std::vector< std::vector< double > > arg1 ;
@@ -5085,6 +5274,7 @@ fail:
 static PyMethodDef SwigMethods[] = {
 	 { "calculate_spread_from_upfront_charge", _wrap_calculate_spread_from_upfront_charge, METH_VARARGS, NULL},
 	 { "compute_isda_upfront", _wrap_compute_isda_upfront, METH_VARARGS, NULL},
+	 { "compute_isda_all_in_one", _wrap_compute_isda_all_in_one, METH_VARARGS, NULL},
 	 { "average", _wrap_average, METH_O, NULL},
 	 { "cds_discount_rate_ir_tenor_dates", _wrap_cds_discount_rate_ir_tenor_dates, METH_VARARGS, NULL},
 	 { "cds_coupon_schedule", _wrap_cds_coupon_schedule, METH_VARARGS, NULL},
