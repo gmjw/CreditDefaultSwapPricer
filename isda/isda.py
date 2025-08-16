@@ -58,6 +58,696 @@ class _SwigNonDynamicMeta(type):
     __setattr__ = _swig_setattr_nondynamic_class_variable(type.__setattr__)
 
 
+class SwigPyIterator(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+
+    def __init__(self, *args, **kwargs):
+        raise AttributeError("No constructor defined - class is abstract")
+    __repr__ = _swig_repr
+    __swig_destroy__ = _isda.delete_SwigPyIterator
+
+    def value(self):
+        return _isda.SwigPyIterator_value(self)
+
+    def incr(self, n=1):
+        return _isda.SwigPyIterator_incr(self, n)
+
+    def decr(self, n=1):
+        return _isda.SwigPyIterator_decr(self, n)
+
+    def distance(self, x):
+        return _isda.SwigPyIterator_distance(self, x)
+
+    def equal(self, x):
+        return _isda.SwigPyIterator_equal(self, x)
+
+    def copy(self):
+        return _isda.SwigPyIterator_copy(self)
+
+    def next(self):
+        return _isda.SwigPyIterator_next(self)
+
+    def __next__(self):
+        return _isda.SwigPyIterator___next__(self)
+
+    def previous(self):
+        return _isda.SwigPyIterator_previous(self)
+
+    def advance(self, n):
+        return _isda.SwigPyIterator_advance(self, n)
+
+    def __eq__(self, x):
+        return _isda.SwigPyIterator___eq__(self, x)
+
+    def __ne__(self, x):
+        return _isda.SwigPyIterator___ne__(self, x)
+
+    def __iadd__(self, n):
+        return _isda.SwigPyIterator___iadd__(self, n)
+
+    def __isub__(self, n):
+        return _isda.SwigPyIterator___isub__(self, n)
+
+    def __add__(self, n):
+        return _isda.SwigPyIterator___add__(self, n)
+
+    def __sub__(self, *args):
+        return _isda.SwigPyIterator___sub__(self, *args)
+    def __iter__(self):
+        return self
+
+# Register SwigPyIterator in _isda:
+_isda.SwigPyIterator_swigregister(SwigPyIterator)
+class VecDouble(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecDouble_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecDouble___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecDouble___bool__(self)
+
+    def __len__(self):
+        return _isda.VecDouble___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecDouble___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecDouble___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecDouble___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecDouble___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecDouble___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecDouble___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecDouble_pop(self)
+
+    def append(self, x):
+        return _isda.VecDouble_append(self, x)
+
+    def empty(self):
+        return _isda.VecDouble_empty(self)
+
+    def size(self):
+        return _isda.VecDouble_size(self)
+
+    def swap(self, v):
+        return _isda.VecDouble_swap(self, v)
+
+    def begin(self):
+        return _isda.VecDouble_begin(self)
+
+    def end(self):
+        return _isda.VecDouble_end(self)
+
+    def rbegin(self):
+        return _isda.VecDouble_rbegin(self)
+
+    def rend(self):
+        return _isda.VecDouble_rend(self)
+
+    def clear(self):
+        return _isda.VecDouble_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecDouble_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecDouble_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecDouble_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecDouble_swiginit(self, _isda.new_VecDouble(*args))
+
+    def push_back(self, x):
+        return _isda.VecDouble_push_back(self, x)
+
+    def front(self):
+        return _isda.VecDouble_front(self)
+
+    def back(self):
+        return _isda.VecDouble_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecDouble_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecDouble_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecDouble_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecDouble_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecDouble_capacity(self)
+    __swig_destroy__ = _isda.delete_VecDouble
+
+# Register VecDouble in _isda:
+_isda.VecDouble_swigregister(VecDouble)
+class VecVecdouble(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecVecdouble_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecVecdouble___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecVecdouble___bool__(self)
+
+    def __len__(self):
+        return _isda.VecVecdouble___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecVecdouble___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecVecdouble___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecVecdouble___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecVecdouble___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecVecdouble___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecVecdouble___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecVecdouble_pop(self)
+
+    def append(self, x):
+        return _isda.VecVecdouble_append(self, x)
+
+    def empty(self):
+        return _isda.VecVecdouble_empty(self)
+
+    def size(self):
+        return _isda.VecVecdouble_size(self)
+
+    def swap(self, v):
+        return _isda.VecVecdouble_swap(self, v)
+
+    def begin(self):
+        return _isda.VecVecdouble_begin(self)
+
+    def end(self):
+        return _isda.VecVecdouble_end(self)
+
+    def rbegin(self):
+        return _isda.VecVecdouble_rbegin(self)
+
+    def rend(self):
+        return _isda.VecVecdouble_rend(self)
+
+    def clear(self):
+        return _isda.VecVecdouble_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecVecdouble_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecVecdouble_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecVecdouble_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecVecdouble_swiginit(self, _isda.new_VecVecdouble(*args))
+
+    def push_back(self, x):
+        return _isda.VecVecdouble_push_back(self, x)
+
+    def front(self):
+        return _isda.VecVecdouble_front(self)
+
+    def back(self):
+        return _isda.VecVecdouble_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecVecdouble_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecVecdouble_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecVecdouble_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecVecdouble_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecVecdouble_capacity(self)
+    __swig_destroy__ = _isda.delete_VecVecdouble
+
+# Register VecVecdouble in _isda:
+_isda.VecVecdouble_swigregister(VecVecdouble)
+class VecInteger(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecInteger_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecInteger___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecInteger___bool__(self)
+
+    def __len__(self):
+        return _isda.VecInteger___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecInteger___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecInteger___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecInteger___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecInteger___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecInteger___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecInteger___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecInteger_pop(self)
+
+    def append(self, x):
+        return _isda.VecInteger_append(self, x)
+
+    def empty(self):
+        return _isda.VecInteger_empty(self)
+
+    def size(self):
+        return _isda.VecInteger_size(self)
+
+    def swap(self, v):
+        return _isda.VecInteger_swap(self, v)
+
+    def begin(self):
+        return _isda.VecInteger_begin(self)
+
+    def end(self):
+        return _isda.VecInteger_end(self)
+
+    def rbegin(self):
+        return _isda.VecInteger_rbegin(self)
+
+    def rend(self):
+        return _isda.VecInteger_rend(self)
+
+    def clear(self):
+        return _isda.VecInteger_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecInteger_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecInteger_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecInteger_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecInteger_swiginit(self, _isda.new_VecInteger(*args))
+
+    def push_back(self, x):
+        return _isda.VecInteger_push_back(self, x)
+
+    def front(self):
+        return _isda.VecInteger_front(self)
+
+    def back(self):
+        return _isda.VecInteger_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecInteger_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecInteger_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecInteger_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecInteger_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecInteger_capacity(self)
+    __swig_destroy__ = _isda.delete_VecInteger
+
+# Register VecInteger in _isda:
+_isda.VecInteger_swigregister(VecInteger)
+class VecVecInteger(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecVecInteger_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecVecInteger___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecVecInteger___bool__(self)
+
+    def __len__(self):
+        return _isda.VecVecInteger___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecVecInteger___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecVecInteger___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecVecInteger___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecVecInteger___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecVecInteger___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecVecInteger___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecVecInteger_pop(self)
+
+    def append(self, x):
+        return _isda.VecVecInteger_append(self, x)
+
+    def empty(self):
+        return _isda.VecVecInteger_empty(self)
+
+    def size(self):
+        return _isda.VecVecInteger_size(self)
+
+    def swap(self, v):
+        return _isda.VecVecInteger_swap(self, v)
+
+    def begin(self):
+        return _isda.VecVecInteger_begin(self)
+
+    def end(self):
+        return _isda.VecVecInteger_end(self)
+
+    def rbegin(self):
+        return _isda.VecVecInteger_rbegin(self)
+
+    def rend(self):
+        return _isda.VecVecInteger_rend(self)
+
+    def clear(self):
+        return _isda.VecVecInteger_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecVecInteger_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecVecInteger_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecVecInteger_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecVecInteger_swiginit(self, _isda.new_VecVecInteger(*args))
+
+    def push_back(self, x):
+        return _isda.VecVecInteger_push_back(self, x)
+
+    def front(self):
+        return _isda.VecVecInteger_front(self)
+
+    def back(self):
+        return _isda.VecVecInteger_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecVecInteger_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecVecInteger_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecVecInteger_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecVecInteger_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecVecInteger_capacity(self)
+    __swig_destroy__ = _isda.delete_VecVecInteger
+
+# Register VecVecInteger in _isda:
+_isda.VecVecInteger_swigregister(VecVecInteger)
+class VecString(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecString_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecString___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecString___bool__(self)
+
+    def __len__(self):
+        return _isda.VecString___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecString___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecString___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecString___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecString___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecString___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecString___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecString_pop(self)
+
+    def append(self, x):
+        return _isda.VecString_append(self, x)
+
+    def empty(self):
+        return _isda.VecString_empty(self)
+
+    def size(self):
+        return _isda.VecString_size(self)
+
+    def swap(self, v):
+        return _isda.VecString_swap(self, v)
+
+    def begin(self):
+        return _isda.VecString_begin(self)
+
+    def end(self):
+        return _isda.VecString_end(self)
+
+    def rbegin(self):
+        return _isda.VecString_rbegin(self)
+
+    def rend(self):
+        return _isda.VecString_rend(self)
+
+    def clear(self):
+        return _isda.VecString_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecString_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecString_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecString_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecString_swiginit(self, _isda.new_VecString(*args))
+
+    def push_back(self, x):
+        return _isda.VecString_push_back(self, x)
+
+    def front(self):
+        return _isda.VecString_front(self)
+
+    def back(self):
+        return _isda.VecString_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecString_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecString_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecString_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecString_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecString_capacity(self)
+    __swig_destroy__ = _isda.delete_VecString
+
+# Register VecString in _isda:
+_isda.VecString_swigregister(VecString)
+class VecVecString(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def iterator(self):
+        return _isda.VecVecString_iterator(self)
+    def __iter__(self):
+        return self.iterator()
+
+    def __nonzero__(self):
+        return _isda.VecVecString___nonzero__(self)
+
+    def __bool__(self):
+        return _isda.VecVecString___bool__(self)
+
+    def __len__(self):
+        return _isda.VecVecString___len__(self)
+
+    def __getslice__(self, i, j):
+        return _isda.VecVecString___getslice__(self, i, j)
+
+    def __setslice__(self, *args):
+        return _isda.VecVecString___setslice__(self, *args)
+
+    def __delslice__(self, i, j):
+        return _isda.VecVecString___delslice__(self, i, j)
+
+    def __delitem__(self, *args):
+        return _isda.VecVecString___delitem__(self, *args)
+
+    def __getitem__(self, *args):
+        return _isda.VecVecString___getitem__(self, *args)
+
+    def __setitem__(self, *args):
+        return _isda.VecVecString___setitem__(self, *args)
+
+    def pop(self):
+        return _isda.VecVecString_pop(self)
+
+    def append(self, x):
+        return _isda.VecVecString_append(self, x)
+
+    def empty(self):
+        return _isda.VecVecString_empty(self)
+
+    def size(self):
+        return _isda.VecVecString_size(self)
+
+    def swap(self, v):
+        return _isda.VecVecString_swap(self, v)
+
+    def begin(self):
+        return _isda.VecVecString_begin(self)
+
+    def end(self):
+        return _isda.VecVecString_end(self)
+
+    def rbegin(self):
+        return _isda.VecVecString_rbegin(self)
+
+    def rend(self):
+        return _isda.VecVecString_rend(self)
+
+    def clear(self):
+        return _isda.VecVecString_clear(self)
+
+    def get_allocator(self):
+        return _isda.VecVecString_get_allocator(self)
+
+    def pop_back(self):
+        return _isda.VecVecString_pop_back(self)
+
+    def erase(self, *args):
+        return _isda.VecVecString_erase(self, *args)
+
+    def __init__(self, *args):
+        _isda.VecVecString_swiginit(self, _isda.new_VecVecString(*args))
+
+    def push_back(self, x):
+        return _isda.VecVecString_push_back(self, x)
+
+    def front(self):
+        return _isda.VecVecString_front(self)
+
+    def back(self):
+        return _isda.VecVecString_back(self)
+
+    def assign(self, n, x):
+        return _isda.VecVecString_assign(self, n, x)
+
+    def resize(self, *args):
+        return _isda.VecVecString_resize(self, *args)
+
+    def insert(self, *args):
+        return _isda.VecVecString_insert(self, *args)
+
+    def reserve(self, n):
+        return _isda.VecVecString_reserve(self, n)
+
+    def capacity(self):
+        return _isda.VecVecString_capacity(self)
+    __swig_destroy__ = _isda.delete_VecVecString
+
+# Register VecVecString in _isda:
+_isda.VecVecString_swigregister(VecVecString)
 
 def calculate_spread_from_upfront_charge(trade_date, maturity_date, accrual_start_date, settle_date, recovery_rate, coupon_rate, notional, is_buy_protection, swap_rates, swap_tenors, upfront_charge, is_rofr, is_upfront_clean, holiday_filename, swap_floating_day_count_convention, swap_fixed_day_count_convention, swap_fixed_payment_frequency, swap_floating_payment_frequency, verbose):
     return _isda.calculate_spread_from_upfront_charge(trade_date, maturity_date, accrual_start_date, settle_date, recovery_rate, coupon_rate, notional, is_buy_protection, swap_rates, swap_tenors, upfront_charge, is_rofr, is_upfront_clean, holiday_filename, swap_floating_day_count_convention, swap_fixed_day_count_convention, swap_fixed_payment_frequency, swap_floating_payment_frequency, verbose)
@@ -85,6 +775,19 @@ def cds_all_in_one(trade_date, effective_date, maturity_date, value_date, accrua
 
 def cds_all_in_one_exclude_ir_tenor_dates(trade_date, effective_date, maturity_date, value_date, accrual_start_date, recovery_rate, coupon_rate, notional, is_buy_protection, swap_rates, swap_tenors, spread_rates, spread_tenors, spread_roll_tenors, imm_dates, scenario_tenors, verbose):
     return _isda.cds_all_in_one_exclude_ir_tenor_dates(trade_date, effective_date, maturity_date, value_date, accrual_start_date, recovery_rate, coupon_rate, notional, is_buy_protection, swap_rates, swap_tenors, spread_rates, spread_tenors, spread_roll_tenors, imm_dates, scenario_tenors, verbose)
+class Callback(object):
+    thisown = property(lambda x: x.this.own(), lambda x, v: x.this.own(v), doc="The membership flag")
+    __repr__ = _swig_repr
+
+    def run(self, n):
+        return _isda.Callback_run(self, n)
+    __swig_destroy__ = _isda.delete_Callback
+
+    def __init__(self):
+        _isda.Callback_swiginit(self, _isda.new_Callback())
+
+# Register Callback in _isda:
+_isda.Callback_swigregister(Callback)
 
 def doSomeWithCallback():
     return _isda.doSomeWithCallback()

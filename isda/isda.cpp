@@ -420,6 +420,10 @@ vector< double >  compute_isda_all_in_one(
 
     // empty curve pointers
     TCurve *zerocurve = NULL;
+    TCurve *zerocurve_dv01 = NULL;
+    TCurve *zerocurve_dv01_up = NULL;
+    TCurve *zerocurve_dv01_down = NULL;
+
     vector <double> allinone;
     int start_s = clock();
     int isPriceClean = 0;
@@ -433,6 +437,11 @@ vector< double >  compute_isda_all_in_one(
         vector<double> swap_rates_tmp;
         double coupon_rate_in_basis_points = coupon_rate / 10000.0;
         double upfront_charge_dirty;
+        double upfront_charge_dirty_rec_risk;
+        double upfront_charge_dirty_cs01;
+        double upfront_charge_dirty_dv01;
+        double upfront_charge_dirty_dv01_up;
+        double upfront_charge_dirty_dv01_down;
         double upfront_charge_clean;
         string strings_type;
 
@@ -463,42 +472,91 @@ vector< double >  compute_isda_all_in_one(
 
         char* c_holiday_filename = const_cast<char*>(holiday_filename.c_str());
 
-        if (is_rofr == 1){
+        double single_basis_point = 0.0001;
 
-            for (auto& string : swap_tenors) {
-                strings_type += "S";
-            }
-
-            if (verbose == 1) {
-                std::cout << strings_type << std::endl;
-            }
-            char* c_strings_type = const_cast<char*>(strings_type.c_str());
-
-            // swap conventions
-            char* c_swap_floating_day_count_convention = const_cast<char*>(swap_floating_day_count_convention.c_str());
-            char* c_swap_fixed_day_count_convention = const_cast<char*>(swap_fixed_day_count_convention.c_str());
-            char* c_swap_fixed_payment_frequency = const_cast<char*>(swap_fixed_payment_frequency.c_str());
-            char* c_swap_floating_payment_frequency = const_cast<char*>(swap_floating_payment_frequency.c_str());
-
-            // bootstrap discount curve for libor
-            zerocurve = build_zero_interest_rate_curve_rofr(trade_date_jpm
-                , swap_rates_tmp.data()
-                , cstrings_expiries.data()
-                , static_cast<int>(swap_rates.size())
-                , c_strings_type
-                , c_swap_floating_day_count_convention
-                , c_swap_fixed_day_count_convention
-                , c_swap_fixed_payment_frequency
-                , c_swap_floating_payment_frequency
-                , c_holiday_filename
-                , verbose);
-        } else {
-            // bootstrap discount curve for rofr
-            zerocurve = build_zero_interest_rate_curve(trade_date_jpm
-                    , swap_rates_tmp.data()
-                    , cstrings_expiries.data()
-                    , verbose);
+        vector<double> swap_rates_dv01;
+        for (int r = 0; r < static_cast<int>(swap_rates.size()); r++) {
+            swap_rates_dv01.push_back(swap_rates[r] + single_basis_point);
         }
+
+        vector<double> swap_rates_dv01_up;
+        for (int r = 0; r < static_cast<int>(swap_rates.size()); r++) {
+            swap_rates_dv01_up.push_back(swap_rates[r] + single_basis_point / 2);
+        }
+
+        vector<double> swap_rates_dv01_down;
+        for (int r = 0; r < static_cast<int>(swap_rates.size()); r++) {
+            swap_rates_dv01_down.push_back(swap_rates[r] - single_basis_point / 2);
+        }
+
+        for (auto& string : swap_tenors) {
+            strings_type += "S";
+        }
+
+        if (verbose == 1) {
+            std::cout << strings_type << std::endl;
+        }
+        char* c_strings_type = const_cast<char*>(strings_type.c_str());
+
+        // swap conventions
+        char* c_swap_floating_day_count_convention = const_cast<char*>(swap_floating_day_count_convention.c_str());
+        char* c_swap_fixed_day_count_convention = const_cast<char*>(swap_fixed_day_count_convention.c_str());
+        char* c_swap_fixed_payment_frequency = const_cast<char*>(swap_fixed_payment_frequency.c_str());
+        char* c_swap_floating_payment_frequency = const_cast<char*>(swap_floating_payment_frequency.c_str());
+
+        // bootstrap discount curve for libor
+        zerocurve = build_zero_interest_rate_curve_rofr(
+            trade_date_jpm
+            , swap_rates_tmp.data()
+            , cstrings_expiries.data()
+            , static_cast<int>(swap_rates.size())
+            , c_strings_type
+            , c_swap_floating_day_count_convention
+            , c_swap_fixed_day_count_convention
+            , c_swap_fixed_payment_frequency
+            , c_swap_floating_payment_frequency
+            , c_holiday_filename
+            , verbose
+        );
+        zerocurve_dv01 = build_zero_interest_rate_curve_rofr(
+            trade_date_jpm
+            , swap_rates_dv01.data()
+            , cstrings_expiries.data()
+            , static_cast<int>(swap_rates.size())
+            , c_strings_type
+            , c_swap_floating_day_count_convention
+            , c_swap_fixed_day_count_convention
+            , c_swap_fixed_payment_frequency
+            , c_swap_floating_payment_frequency
+            , c_holiday_filename
+            , verbose
+        );
+        zerocurve_dv01_up = build_zero_interest_rate_curve_rofr(
+            trade_date_jpm
+            , swap_rates_dv01_up.data()
+            , cstrings_expiries.data()
+            , static_cast<int>(swap_rates.size())
+            , c_strings_type
+            , c_swap_floating_day_count_convention
+            , c_swap_fixed_day_count_convention
+            , c_swap_fixed_payment_frequency
+            , c_swap_floating_payment_frequency
+            , c_holiday_filename
+            , verbose
+        );
+        zerocurve_dv01_down = build_zero_interest_rate_curve_rofr(
+            trade_date_jpm
+            , swap_rates_dv01_down.data()
+            , cstrings_expiries.data()
+            , static_cast<int>(swap_rates.size())
+            , c_strings_type
+            , c_swap_floating_day_count_convention
+            , c_swap_fixed_day_count_convention
+            , c_swap_fixed_payment_frequency
+            , c_swap_floating_payment_frequency
+            , c_holiday_filename
+            , verbose
+        );
 
         if (zerocurve == NULL){
             if (verbose == 1) {
@@ -521,6 +579,71 @@ vector< double >  compute_isda_all_in_one(
                     accrual_start_date_jpm,
                     settle_date_jpm,
                     zerocurve,
+                    coupon_rate_in_basis_points,
+                    par_spread,
+                    recovery_rate,
+                    notional,
+                    c_holiday_filename,
+                    isPriceClean,
+                    verbose);
+
+        upfront_charge_dirty_rec_risk = calculate_upfront_charge(trade_date_jpm,
+                    maturity_date_jpm,
+                    accrual_start_date_jpm,
+                    settle_date_jpm,
+                    zerocurve,
+                    coupon_rate_in_basis_points,
+                    par_spread,
+                    recovery_rate - 0.01,
+                    notional,
+                    c_holiday_filename,
+                    isPriceClean,
+                    verbose);
+
+        upfront_charge_dirty_cs01 = calculate_upfront_charge(trade_date_jpm,
+                    maturity_date_jpm,
+                    accrual_start_date_jpm,
+                    settle_date_jpm,
+                    zerocurve,
+                    coupon_rate_in_basis_points,
+                    par_spread + single_basis_point,
+                    recovery_rate,
+                    notional,
+                    c_holiday_filename,
+                    isPriceClean,
+                    verbose);
+
+        upfront_charge_dirty_dv01 = calculate_upfront_charge(trade_date_jpm,
+                    maturity_date_jpm,
+                    accrual_start_date_jpm,
+                    settle_date_jpm,
+                    zerocurve_dv01,
+                    coupon_rate_in_basis_points,
+                    par_spread,
+                    recovery_rate,
+                    notional,
+                    c_holiday_filename,
+                    isPriceClean,
+                    verbose);
+
+        upfront_charge_dirty_dv01_up = calculate_upfront_charge(trade_date_jpm,
+                    maturity_date_jpm,
+                    accrual_start_date_jpm,
+                    settle_date_jpm,
+                    zerocurve_dv01_up,
+                    coupon_rate_in_basis_points,
+                    par_spread,
+                    recovery_rate,
+                    notional,
+                    c_holiday_filename,
+                    isPriceClean,
+                    verbose);
+
+        upfront_charge_dirty_dv01_down = calculate_upfront_charge(trade_date_jpm,
+                    maturity_date_jpm,
+                    accrual_start_date_jpm,
+                    settle_date_jpm,
+                    zerocurve_dv01_down,
                     coupon_rate_in_basis_points,
                     par_spread,
                     recovery_rate,
@@ -552,9 +675,32 @@ vector< double >  compute_isda_all_in_one(
             std::cout << "called calling calculate_upfront_charge (clean) OK. " << std::endl;
         }
 
+        double cs01 = (
+            (upfront_charge_dirty_cs01 - upfront_charge_dirty)
+        );
+
+        double dv01 = (
+            (upfront_charge_dirty_dv01 - upfront_charge_dirty)
+        );
+
+        // This agrees with Bloomberg, but seems a bit inconsistent.
+        // Or rather, the formula above seems neater. But getting
+        // perfect agreement with Bloomberg CDSW is probably worth it
+        double dv01_alt = (
+            (upfront_charge_dirty_dv01_up - upfront_charge_dirty_dv01_down)
+        );
+
+        double rec_risk = (
+            (upfront_charge_dirty_rec_risk - upfront_charge_dirty)
+        );
+
         allinone.push_back(upfront_charge_dirty);
         allinone.push_back(upfront_charge_clean);
-        allinone.push_back(upfront_charge_dirty-upfront_charge_clean);
+        allinone.push_back(upfront_charge_dirty - upfront_charge_clean);
+        allinone.push_back(cs01);
+        allinone.push_back(dv01);
+        allinone.push_back(dv01_alt);
+        allinone.push_back(rec_risk);
         allinone.push_back(1);
         allinone.push_back((clock() - start_s));
 
