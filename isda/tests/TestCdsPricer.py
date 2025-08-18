@@ -2,6 +2,7 @@ import sys
 import unittest
 import datetime
 from datetime import date
+from pprint import pprint
 
 from isda.isda import cds_all_in_one
 from isda.imm import imm_date_vector
@@ -68,6 +69,30 @@ class MyTestCase(unittest.TestCase):
         # build imm_dates TODO: hide this away internally?
         self.imm_dates = [f[1] for f in imm_date_vector(
             start_date=self.sdate, tenor_list=self.tenor_list)]
+        print()
+        print(self.sdate)
+        print(self.imm_dates)
+        print()
+        pprint(
+            (self.trade_date,
+             self.effective_date,
+             self.maturity_date,
+             self.value_date,
+             self.accrual_start_date,
+             self.recovery_rate,
+             self.coupon,
+             self.notional,
+             self.is_buy_protection,
+             self.swap_rates,
+             self.swap_tenors,
+             self.swap_maturity_dates,
+             self.credit_spreads,
+             self.credit_spread_tenors,
+             self.spread_roll_tenors,
+             self.imm_dates,
+             self.scenario_shifts,
+             self.verbose)
+        )
 
         f = cds_all_in_one(self.trade_date,
                                    self.effective_date,

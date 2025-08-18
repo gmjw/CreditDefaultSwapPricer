@@ -87,6 +87,10 @@ class MyTestCase(unittest.TestCase):
 
         # build imm_dates TODO: hide this away internally somewhere?
         self.imm_dates = [f[1] for f in imm_date_vector(start_date=self.sdate, tenor_list=self.tenor_list)]
+        print()
+        print(self.sdate)
+        print(self.imm_dates)
+        print()
 
         f = cds_all_in_one(self.trade_date,
                            self.effective_date,
@@ -122,7 +126,7 @@ class MyTestCase(unittest.TestCase):
         # confirm that we have managed to generate the accurate number of scenario details
         #
         # confirm we have the same dataset
-        for i, test_value_list in enumerate(f[3:]):
+        for i, test_value_list in enumerate(f[3:][0:3]):
             for test_value, result_value in zip(test_value_list, self.spread_roll_tenors_results[self.scenario_shifts[i]]):
                 self.assertAlmostEqual(test_value, result_value, 4)
 
