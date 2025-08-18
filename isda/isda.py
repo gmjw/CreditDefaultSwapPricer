@@ -7,7 +7,8 @@
 from sys import version_info as _swig_python_version_info
 # Import the low-level C/C++ module
 if __package__ or "." in __name__:
-    from . import _isda
+    import _isda
+    # from . import _isda
 else:
     import _isda
 

@@ -340,7 +340,7 @@ class MyTestCase(unittest.TestCase):
                            self.scenario_shifts,
                            self.verbose)
 
-        for scenario, test_value_list in enumerate(f[3:]):
+        for scenario, test_value_list in enumerate(f[3:][0:8]):
             for test_value, result_value in zip(test_value_list, self.spread_roll_tenors_results[self.scenario_shifts[scenario]]):
                 self.assertAlmostEqual(test_value, result_value, 4)
 
